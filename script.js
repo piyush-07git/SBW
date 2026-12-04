@@ -28,6 +28,14 @@ const BROTHER_CONFIG = {
       caption: "Photo Session with the Birthday Star 📸"
     },
     {
+      src: "assets/6.jpeg",
+      caption: "Pizza Party Vibes 🍕"
+    },
+    {
+      src: "assets/7.jpeg",
+      caption: "Junior Saket in action! 🐅"
+    },
+    {
       src: "assets/3.jpeg",
       caption: "Unstoppable vibes 😎"
     },
@@ -42,11 +50,6 @@ const BROTHER_CONFIG = {
   ],
     flipCards: [
     {
-      icon: "🏏",
-      frontTitle: "Cricket Stats",
-      backText: "99 Batting Power, 100% Full Josh, and always Man of the Match! 🔥"
-    },
-    {
       icon: "🍕",
       frontTitle: "Secret Superpower",
       backText: "Always takes the biggest pizza slice and still says 'equal share'! 😂"
@@ -56,16 +59,11 @@ const BROTHER_CONFIG = {
       frontTitle: "Best Brother",
       backText: "Always by my side. Having a brother like you is my biggest blessing! ❤️"
     },
-    {
-      icon: "🚀",
-      frontTitle: "This Year's Vibe",
-      backText: "Big wins and full non-stop success ahead! ✨✨"
-    }
   ],
   letterParagraphs: [
     "Happy Birthday Saket! May God Bless you with everything you want in ur great life and to make your family Happy and Proud of you. May you have a great year ahead and all your dreams come true.",
     "From our crazy childhood matches to all the laughs we share today, you've always been more than just my brother—you're my best friend.",
-    "May this new year brings you the TOP success, good health, and every single thing you've been wishing and waiting for. Have the happiest birthday SAKET!",
+    "May this new year brings you the TOP success✨, good health, and every single thing you've been wishing and waiting for. Have the happiest birthday SAKET!",
     "Lot's of love and wishes from your Brother ❤️"
   ]
 };
@@ -161,7 +159,7 @@ if (songSelect && BROTHER_CONFIG.songs) {
 
 startBtn.addEventListener("click", () => {
   overlay.classList.add("hidden");
-  launchConfetti(140);
+  launchConfetti(160);
   bgMusic.play().then(() => {
     isPlaying = true;
     musicBtn.textContent = "⏸️ Pause";
@@ -182,7 +180,7 @@ musicBtn.addEventListener("click", () => {
 });
 
 
-document.getElementById("confetti-btn").addEventListener("click", () => launchConfetti(120));
+document.getElementById("confetti-btn").addEventListener("click", () => launchConfetti(160));
 
 const cake = document.getElementById("birthday-cake");
 const flame = document.getElementById("candle-flame");

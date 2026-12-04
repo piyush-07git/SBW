@@ -244,8 +244,9 @@ h1, h2, h3, .nav-brand {
 }
 
 .scoreboard {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  justify-content: center;
+  align-items: center;
   gap: 1rem;
   max-width: 680px;
   margin: 0 auto;
@@ -255,7 +256,8 @@ h1, h2, h3, .nav-brand {
   background: var(--bg-card);
   border: 1px solid var(--border-glass);
   border-radius: var(--radius);
-  padding: 1.25rem 0.75rem;
+  padding: 1.25rem 2rem;
+  min-width: 210px;
   backdrop-filter: blur(8px);
 }
 
@@ -838,3 +840,25 @@ html, body {
     text-overflow: ellipsis !important;
   }
 }
+
+
+
+/* Desktop par 3.jpeg aur 6.jpeg dono ko 2 columns jitna wide rakho */
+@media (min-width: 768px) {
+  .photo-card:has(img[src="assets/3.jpeg"]),
+  .photo-card:has(img[src="assets/6.jpeg"]) {
+    grid-column: span 2;
+  }
+}
+
+/* Mobile aur Desktop dono par wide ratio taaki sides bilkul na katein */
+.photo-card:has(img[src="assets/3.jpeg"]) .photo-wrapper,
+.photo-card:has(img[src="assets/6.jpeg"]) .photo-wrapper {
+  aspect-ratio: 16 / 10;
+}
+
+.photo-wrapper img[src="assets/3.jpeg"],
+.photo-wrapper img[src="assets/6.jpeg"] {
+  object-position: center center;
+}
+
