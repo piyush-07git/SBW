@@ -737,3 +737,104 @@ width: 100%;
   color: #ffb703 !important;
   font-weight: 600;
 }
+
+/* ==========================================================================
+   📱 STRICT MOBILE VIEWPORT & ZOOM FIX
+   ========================================================================== */
+html, body {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  position: relative;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 0.75rem 3.5%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .nav-brand {
+    width: 100%;
+    font-size: 1.05rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .nav-actions {
+    width: 100%;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+
+  .nav-actions .btn-small {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.78rem;
+  }
+
+  .song-dropdown {
+    max-width: 165px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .section {
+    padding: 3rem 1rem;
+    width: 100%;
+  }
+
+  .cake-container,
+  .cricket-arena,
+  .envelope-cover,
+  .letter-card,
+  .overlay-card {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .envelope-cover {
+    height: 270px;
+  }
+
+  .cake-plate {
+    width: 185px;
+    left: -2px;
+  }
+}
+
+/* Fix Mobile Navbar Overflow */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column !important;
+    align-items: center !important;
+    padding: 0.7rem 0.75rem !important;
+    gap: 0.45rem !important;
+  }
+
+  .nav-brand {
+    width: 100% !important;
+    text-align: center !important;
+    font-size: 1rem !important;
+  }
+
+  .nav-actions {
+    width: 100% !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 0.4rem !important;
+  }
+
+  .nav-actions .btn-small {
+    padding: 0.38rem 0.65rem !important;
+    font-size: 0.76rem !important;
+    white-space: nowrap !important;
+  }
+
+  .song-dropdown {
+    max-width: 145px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+}
