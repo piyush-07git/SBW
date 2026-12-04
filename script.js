@@ -6,13 +6,20 @@ const BROTHER_CONFIG = {
   musicFile: "assets/song.mp3",
     songs: [
     {
-      title: "🎂 Happy Birthday Song - 1",
-      videoId: "xMUeayJ1jS0"
+      title: "🎂 Happy Birthday - Diljit Dosanjh",
+      file: "assets/song2.mp4",
+      volume : 0.4
     },
     {
-      title: "🎂 Happy Birthday Song - 2",
-      videoId: "eERommmEuug"
-    }
+      title: "🎂 Happy Birthday Song - 1",
+      file : "assets/song1.mp4",
+      volume : 0.15
+    },
+    {
+      title: "🔥 For A Reason - Karan Aujla",
+      file: "assets/song3.mp4",
+      volume : 0.4
+    },
   ],
 
   photos: [
@@ -116,74 +123,62 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-// Intro Overlay & Hidden YouTube Audio-Only Controller
+// Ad-Free Local MP3/MP4 Audio Player Controller
 const overlay = document.getElementById("intro-overlay");
 const startBtn = document.getElementById("start-btn");
 const songSelect = document.getElementById("song-select");
 const musicBtn = document.getElementById("music-btn");
-let ytPlayer = null;
+const bgMusic = document.getElementById("bg-music");
 let isPlaying = false;
 
 if (songSelect && BROTHER_CONFIG.songs) {
   BROTHER_CONFIG.songs.forEach((song, index) => {
     const opt = document.createElement("option");
-    opt.value = song.videoId;
+    opt.value = index; // Index store karein taaki file aur volume dono mil sakein
     opt.textContent = song.title;
     if (index === 0) opt.selected = true;
     songSelect.appendChild(opt);
   });
-}
 
-window.onYouTubeIframeAPIReady = function () {
-  ytPlayer = new YT.Player("yt-player", {
-    height: "1",
-    width: "1",
-    videoId: BROTHER_CONFIG.songs[0].videoId,
-    playerVars: {
-      autoplay: 0,
-      controls: 0,
-      loop: 1,
-      playlist: BROTHER_CONFIG.songs[0].videoId
-    },
-    events: {
-      onStateChange: (event) => {
-        if (event.data === YT.PlayerState.PLAYING) {
-          isPlaying = true;
-          musicBtn.textContent = "⏸️ Pause";
-        } else if (event.data === YT.PlayerState.PAUSED) {
-          isPlaying = false;
-          musicBtn.textContent = "🎵 Play";
-        }
-      }
-    }
-  });
-};
+  // Load first song & its custom volume by default
+  bgMusic.src = BROTHER_CONFIG.songs[0].file;
+  bgMusic.volume = BROTHER_CONFIG.songs[0].volume ?? 0.4;
 
-if (songSelect) {
+  // Switch song & apply its particular volume when dropdown changes
   songSelect.addEventListener("change", () => {
-    if (ytPlayer && ytPlayer.loadVideoById) {
-      ytPlayer.loadVideoById(songSelect.value);
+    const selectedSong = BROTHER_CONFIG.songs[songSelect.value];
+    bgMusic.src = selectedSong.file;
+    bgMusic.volume = selectedSong.volume ?? 0.4;
+    bgMusic.play().then(() => {
       isPlaying = true;
       musicBtn.textContent = "⏸️ Pause";
-    }
+    }).catch(() => {
+      isPlaying = false;
+      musicBtn.textContent = "🎵 Play";
+    });
   });
 }
 
 startBtn.addEventListener("click", () => {
   overlay.classList.add("hidden");
   launchConfetti(140);
-  if (ytPlayer && ytPlayer.playVideo) {
-    ytPlayer.playVideo();
-  }
+  bgMusic.play().then(() => {
+    isPlaying = true;
+    musicBtn.textContent = "⏸️ Pause";
+  }).catch(() => {
+    musicBtn.textContent = "🎵 Play";
+  });
 });
 
 musicBtn.addEventListener("click", () => {
-  if (!ytPlayer || !ytPlayer.playVideo) return;
   if (isPlaying) {
-    ytPlayer.pauseVideo();
+    bgMusic.pause();
+    musicBtn.textContent = "🎵 Play";
   } else {
-    ytPlayer.playVideo();
+    bgMusic.play();
+    musicBtn.textContent = "⏸️ Pause";
   }
+  isPlaying = !isPlaying;
 });
 
 
