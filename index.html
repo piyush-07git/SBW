@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Captain! 🏏🎉</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Floating Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Surprise Intro Overlay -->
+  <div id="intro-overlay" class="overlay">
+    <div class="overlay-card">
+      <div class="cricket-badge">🏏 MATCH DAY SPECIAL</div>
+      <h1>A Surprise Innings Awaits...</h1>
+      <p>Turn up your volume and step onto the pitch!</p>
+      <button id="start-btn" class="btn-primary">Open Birthday Surprise 🎉</button>
+    </div>
+  </div>
+
+  <!-- Top Navigation & Music Bar -->
+  <header class="navbar">
+    <div class="nav-brand">🏆 <span id="nav-name">BROTHER</span>'S ARENA</div>
+    <div class="nav-actions">
+      <button id="confetti-btn" class="btn-small" title="Launch Confetti">🎊 Celebrate</button>
+      <select id="song-select" class="btn-small song-dropdown" title="Choose a Song"></select>
+      <button id="music-btn" class="btn-small" title="Play/Pause Music">🎵 Play Song</button>
+    </div>
+  </header>
+
+    <!-- Hidden Official YouTube Audio Player -->
+<div id="yt-hidden-wrapper" style="position:fixed; bottom:0; right:0; width:200px; height:115px; opacity:0.01; pointer-events:none; z-index:-1;">
+  <div id="yt-player"></div>
+</div>
+  <script src="https://youtube.com/iframe_api"></script>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section class="hero section">
+      <div class="hero-pill">✨ OFFICIAL BIRTHDAY EDITION • <span id="hero-age">LEVEL UP</span> ✨</div>
+      <h1 class="hero-title">
+        Happy Birthday,<br />
+        <span class="gradient-text" id="hero-name">Champion!</span> 🎂
+      </h1>
+      <p class="hero-subtitle" id="hero-tagline">
+        To the best brother, undefeated gully-cricket legend, and lifetime partner-in-crime.
+      </p>
+      <div class="hero-buttons">
+        <a href="#cake-section" class="btn-primary">Make a Wish 🕯️</a>
+        <a href="#cricket-section" class="btn-secondary">Play Super Over 🏏</a>
+      </div>
+
+      <!-- Fun Cricket Scoreboard Stats -->
+      <div class="scoreboard">
+        <div class="stat-box">
+          <span class="stat-num" id="stat-years">100*</span>
+          <span class="stat-label">Not Out Innings</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">∞</span>
+          <span class="stat-label">Sixes Hit</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">#1</span>
+          <span class="stat-label">Brother Ranking</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE BIRTHDAY CAKE -->
+    <section id="cake-section" class="section">
+      <div class="section-header">
+        <h2>🎂 Blow The Candle!</h2>
+        <p>Tap the glowing flame to make your birthday wish come true.</p>
+      </div>
+
+      <div class="cake-container">
+        <div class="cake" id="birthday-cake">
+          <div class="candle">
+            <div class="flame" id="candle-flame"></div>
+          </div>
+          <div class="cake-top"></div>
+          <div class="cake-middle"></div>
+          <div class="cake-bottom"></div>
+          <div class="cake-plate"></div>
+        </div>
+        <p id="wish-status" class="wish-text">🔥 Flame is lit! Tap the candle to blow it ...</p>
+            <button id="mic-blow-btn" class="btn-secondary" style="margin-bottom: 0.75rem;">
+          💨Blow Using Phone's Mic..
+        </button>
+        <button id="relight-btn" class="btn-small hidden">Relight Candle 🔥</button>
+      </div>
+    </section>
+
+    <!-- 3. PHOTO MEMORY GALLERY -->
+    <section id="gallery-section" class="section">
+      <div class="section-header">
+        <h2>📸 Hall of Fame Memories</h2>
+        <p>Some Highlights.</p>
+      </div>
+      <div class="gallery-grid" id="gallery-grid">
+        <!-- Populated automatically from script.js -->
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE FLIP CARDS (SWEET + PLAYFUL ROASTS) -->
+    <section id="cards-section" class="section">
+      <div class="section-header">
+        <h2>🃏 Tap Each Card for a Surprise</h2>
+        <p>A mix of truth, sibling respect, and some masti-majak.</p>
+      </div>
+      <div class="cards-grid" id="flip-cards-grid">
+        <!-- Populated automatically from script.js -->
+      </div>
+    </section>
+
+    <!-- 5. CRICKET SUPER OVER MINI-GAME -->
+    <section id="cricket-section" class="section">
+      <div class="section-header">
+        <h2>🏏 Birthday Super Over Challenge</h2>
+        <p>You have <strong>6 balls</strong> to score <strong>18 runs</strong> for the Birthday Trophy!</p>
+      </div>
+
+      <div class="cricket-arena">
+        <div class="match-hud">
+          <div>Runs: <strong id="runs-display">0</strong> / 18</div>
+          <div>Balls Left: <strong id="balls-display">6</strong></div>
+        </div>
+
+        <div class="pitch-screen" id="pitch-screen">
+          <div class="pitch-emoji" id="pitch-emoji">🏏</div>
+          <p id="commentary-text">Step up to the crease and pick your shot!</p>
+        </div>
+
+        <div class="shot-controls" id="shot-controls">
+          <button class="shot-btn" data-risk="safe">🛡️ Classic Cover Drive</button>
+          <button class="shot-btn" data-risk="medium">⚡ Pull Shot</button>
+          <button class="shot-btn" data-risk="loft">🚀 Helicopter Six!</button>
+        </div>
+
+        <button id="reset-game-btn" class="btn-primary hidden">Play Again 🔄</button>
+      </div>
+    </section>
+
+    <!-- 6. HEARTFELT BIRTHDAY LETTER -->
+    <section id="letter-section" class="section">
+          <div class="section-header">
+      <h2>💌 One More Surprise</h2>
+      <p>Please open this note.</p>
+    </div>
+
+      <!-- Closed Envelope Cover (Click anywhere on this to open!) -->
+      <div id="envelope-cover" class="envelope-cover">
+        <div class="envelope-flap"></div>
+        <div class="envelope-seal">🎂</div>
+        <div class="envelope-front-text">
+          <span class="envelope-badge">💌 SECRET BIRTHDAY LETTER</span>
+          <h3>For <span id="envelope-name">Birthday Boy</span></h3>
+          <p>Tap anywhere on the envelope to open ✨</p>
+        </div>
+      </div>
+
+      <!-- Actual Message Card (Reveals when envelope is tapped) -->
+      <div id="letter-card" class="letter-card letter-hidden">
+        <div class="letter-stamp">💌 MESSAGE</div>
+        <h2 id="letter-greeting">Dear Brother,</h2>
+        <div id="letter-body" class="letter-body">
+          <!-- Populated automatically from script.js -->
+        </div>
+        <div class="letter-signoff">
+          Keep shining and winning everything you deserve—I'm always with you<br />
+          <strong id="sender-name">Your Sibling</strong> ❤️
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made with ❤️ for our Birthday Boy <span id="footer-name">Brother</span> </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
