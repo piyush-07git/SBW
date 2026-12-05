@@ -48,18 +48,6 @@ const BROTHER_CONFIG = {
       caption: "Best sibling duo 🤝"
     }
   ],
-    flipCards: [
-    {
-      icon: "🍕",
-      frontTitle: "Secret Superpower",
-      backText: "Always takes the biggest pizza slice and still says 'equal share'! 😂"
-    },
-    {
-      icon: "🛡️",
-      frontTitle: "Best Brother",
-      backText: "Always by my side. Having a brother like you is my biggest blessing! ❤️"
-    },
-  ],
   letterParagraphs: [
     "Happy Birthday Saket! May God Bless you with everything you want in ur great life and to make your family Happy and Proud of you. May you have a great year ahead and all your dreams come true.",
     "From our crazy childhood matches to all the laughs we share today, you've always been more than just my brother—you're my best friend.",
@@ -420,3 +408,127 @@ if (micBlowBtn) {
     }
   });
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+// --- Cosmic 3-Star Treasure Hunt ---
+(function initCosmicHunt() {
+  const step1 = document.getElementById('hunt-step-1');
+  const step2 = document.getElementById('hunt-step-2');
+  const step3 = document.getElementById('hunt-step-3');
+  const huntBox = document.getElementById('hunt-box');
+  const revealBox = document.getElementById('constellation-reveal');
+  if (!step1 || !huntBox || !revealBox) return;
+
+  // Sync name with BROTHER_CONFIG if available
+  const nameEl = document.getElementById('constellation-name');
+  if (nameEl && typeof BROTHER_CONFIG !== 'undefined' && BROTHER_CONFIG.name) {
+    nameEl.textContent = BROTHER_CONFIG.name.toUpperCase();
+  }
+
+  // Step 1: Clue Buttons
+  const clueBtns = document.querySelectorAll('.clue-btn');
+  const feedback = document.getElementById('clue-feedback');
+  clueBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.correct === 'true') {
+        document.getElementById('star-node-1').classList.add('unlocked');
+        document.getElementById('star-line-1').classList.add('active');
+        feedback.textContent = '★ Star 1 Unlocked! Moving to next clue...';
+        setTimeout(() => {
+          step1.classList.remove('active');
+          step2.classList.add('active');
+        }, 650);
+      } else {
+        btn.classList.add('wrong');
+        feedback.textContent = 'Not quite! Think about food & bro time 😄';
+      }
+    });
+  });
+
+  // Step 2: Frequency Slider
+  const slider = document.getElementById('star-slider');
+  const sliderVal = document.getElementById('slider-val');
+  let step2Done = false;
+  slider.addEventListener('input', () => {
+    sliderVal.textContent = `${slider.value}%`;
+    if (Number(slider.value) === 100 && !step2Done) {
+      step2Done = true;
+      document.getElementById('star-node-2').classList.add('unlocked');
+      document.getElementById('star-line-2').classList.add('active');
+      setTimeout(() => {
+        step2.classList.remove('active');
+        step3.classList.add('active');
+      }, 550);
+    }
+  });
+
+  // Step 3: Hold for 1.8 Seconds to Reveal
+  const holdBtn = document.getElementById('hold-star-btn');
+  const holdFill = document.getElementById('hold-fill');
+  let holdTimer = null;
+  let progress = 0;
+
+  const startHold = (e) => {
+    e.preventDefault();
+    if (holdTimer) return;
+    holdTimer = setInterval(() => {
+      progress += 5;
+      holdFill.style.width = `${Math.min(progress, 100)}%`;
+      if (progress >= 100) {
+        clearInterval(holdTimer);
+        holdTimer = null;
+        document.getElementById('star-node-3').classList.add('unlocked');
+        setTimeout(() => {
+          huntBox.style.display = 'none';
+          revealBox.classList.remove('hidden');
+          if (typeof launchConfetti === 'function') {
+            launchConfetti(400);
+          }
+        }, 350);
+      }
+    }, 50);
+  };
+
+  const cancelHold = () => {
+    if (progress < 100) {
+      clearInterval(holdTimer);
+      holdTimer = null;
+      progress = 0;
+      holdFill.style.width = '0%';
+    }
+  };
+
+  holdBtn.addEventListener('mousedown', startHold);
+  holdBtn.addEventListener('touchstart', startHold, { passive: false });
+  window.addEventListener('mouseup', cancelHold);
+  window.addEventListener('touchend', cancelHold);
+})();
+
+
+// --- Floating Scroll Reminder Logic ---
+(function initScrollReminder() {
+  const reminder = document.getElementById('scroll-reminder');
+  if (!reminder) return;
+
+  // Click karne par thoda neeche smooth scroll kare
+  reminder.addEventListener('click', () => {
+    window.scrollBy({ top: window.innerHeight * 0.75, behavior: 'smooth' });
+  });
+
+  // Page ke end ke paas pahunchte hi hide ho jaaye
+  window.addEventListener('scroll', () => {
+    const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 250;
+    reminder.classList.toggle('hide', nearBottom);
+  });
+})();

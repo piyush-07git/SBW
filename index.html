@@ -97,16 +97,7 @@
       </div>
     </section>
 
-    <!-- 4. INTERACTIVE FLIP CARDS (SWEET + PLAYFUL ROASTS) -->
-    <section id="cards-section" class="section">
-      <div class="section-header">
-        <h2>🃏 Tap Each Card for a Surprise</h2>
-        <p>A mix of truth, respect, and some masti-majak.</p>
-      </div>
-      <div class="cards-grid" id="flip-cards-grid">
-        <!-- Populated automatically from script.js -->
-      </div>
-    </section>
+    <!-- 4. INTERACTIVE FLIP CARDS (SWEET + PLAYFUL ROASTS) REMOVEDDDD --> 
 
     <!-- 5. CRICKET SUPER OVER MINI-GAME -->
     <section id="cricket-section" class="section">
@@ -167,11 +158,94 @@
         </div>
       </div>
     </section>
+
+
+
+    <!-- Cosmic Treasure Hunt Section -->
+<section id="cosmic-hunt-section" class="cosmic-section">
+  <div class="cosmic-container">
+    <span class="cosmic-badge">✨🗝️ THE HIDDEN VAULT</span>
+    <h2 class="cosmic-title">Written in the Stars</h2>
+    <p class="cosmic-subtitle">Unlock all 3 stars to reveal something more special for you.</p>
+
+    <!-- 3 Star Progress Indicator -->
+    <div class="star-tracker">
+      <div class="star-node" id="star-node-1">★<span>Clue 1</span></div>
+      <div class="star-line" id="star-line-1"></div>
+      <div class="star-node" id="star-node-2">★<span>Clue 2</span></div>
+      <div class="star-line" id="star-line-2"></div>
+      <div class="star-node" id="star-node-3">★<span>Clue 3</span></div>
+    </div>
+
+    <!-- Hunt Steps Box -->
+    <div id="hunt-box" class="hunt-box">
+      <!-- Step 1: Trivia Clue -->
+      <div class="hunt-step active" id="hunt-step-1">
+
+        <p class="clue-label">CLUE 01 OF 03 • SETTING THE STAGE</p>
+        <h3 id="clue-question">Are you ready to unlock your VAULT surprise?</h3>
+        <div class="clue-options" id="clue-options">
+        <button type="button" class="clue-btn" data-correct="false">👀 Not Yet</button>
+        <button type="button" class="clue-btn" data-correct="true">🚀 100% Ready, Let's Go!</button>
+        <button type="button" class="clue-btn" data-correct="false">🤔 Let Me Think</button>
+      </div>
+
+        <p class="clue-hint" id="clue-feedback"></p>
+      </div>
+
+      <!-- Step 2: Starlight Frequency Slider -->
+      <div class="hunt-step" id="hunt-step-2">
+        <p class="clue-label">CLUE 02 OF 03 • ALIGN THE SKY</p>
+        <h3>Slide to align the stars to 100% Match Frequency</h3>
+        <div class="slider-wrap">
+          <input type="range" id="star-slider" min="0" max="100" value="15" />
+          <span id="slider-val">15%</span>
+        </div>
+        <p class="clue-hint">Drag all the way to the right ✨</p>
+      </div>
+
+      <!-- Step 3: Hold to Unlock -->
+      <div class="hunt-step" id="hunt-step-3">
+        <p class="clue-label">CLUE 03 OF 03 • FINALLY </p>
+        <h3>Press & hold the star core to reveal your sky</h3>
+        <button type="button" id="hold-star-btn" class="hold-star-btn">
+          <span class="hold-fill" id="hold-fill"></span>
+          <span class="hold-text">✨ Hold to Unlock</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Final Revealed Constellation Card -->
+    <div id="constellation-reveal" class="constellation-reveal hidden">
+      <div class="poster-frame">
+        <img src="assets/constellation.png" alt="Saket Constellation Portrait" id="constellation-img" />
+        <div class="poster-meta">
+          <span class="poster-tag">THE NIGHT THE STARS ALIGNED</span>
+          <h3 id="constellation-name">SAKET</h3>
+          <p class="poster-quote">"Millions of stars in the universe, par sabse bright mera bhai. Happy Birthday, SAKET."</p>
+        </div>
+      </div>
+      <a href="assets/constellation.png" download="Saket_Constellation.png" class="download-poster-btn">
+        📸 Save Image
+      </a>
+    </div>
+  </div>
+</section>
+
+
+
   </main>
 
   <footer>
     <p>Made with ❤️ for our Birthday Boy <span id="footer-name">Brother</span> </p>
   </footer>
+
+  <!-- Floating Bottom Scroll Reminder -->
+<div id="scroll-reminder" class="scroll-reminder">
+  <span>More surprises below</span>
+  <span class="scroll-arrow">↓</span>
+</div>
+
 
   <script src="script.js"></script>
 </body>
