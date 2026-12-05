@@ -81,26 +81,6 @@ document.addEventListener("DOMContentLoaded", () => {
     galleryGrid.appendChild(card);
   });
 
-  const cardsGrid = document.getElementById("flip-cards-grid");
-  BROTHER_CONFIG.flipCards.forEach((item) => {
-    const card = document.createElement("div");
-    card.className = "flip-card";
-    card.innerHTML = `
-      <div class="flip-inner">
-        <div class="flip-front">
-          <div class="card-icon">${item.icon}</div>
-          <h3>${item.frontTitle}</h3>
-          <small style="color:#cbd5e1; margin-top:6px;">Tap to flip ↻</small>
-        </div>
-        <div class="flip-back">
-          <p>${item.backText}</p>
-        </div>
-      </div>
-    `;
-    card.addEventListener("click", () => card.classList.toggle("flipped"));
-    cardsGrid.appendChild(card);
-  });
-
   const letterBody = document.getElementById("letter-body");
   BROTHER_CONFIG.letterParagraphs.forEach((text) => {
     const p = document.createElement("p");
@@ -451,7 +431,7 @@ if (micBlowBtn) {
         }, 650);
       } else {
         btn.classList.add('wrong');
-        feedback.textContent = 'Not quite! Think about food & bro time 😄';
+        feedback.textContent = 'Come on! Click the right answer 😄';
       }
     });
   });
